@@ -125,26 +125,30 @@
                 const data = await response.json();
                 
                 if(data.status === 'success') {
+                    const flagUrl = `https://flagcdn.com/w40/${data.countryCode.toLowerCase()}.png`;
                     document.getElementById('card').innerHTML = `
                         <div class="title">Ваш IP-адрес</div>
                         <div class="ip">${data.query}</div>
-                        <div class="location">${data.country}, ${data.city}</div>
+                        <div class="location" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <img src="${flagUrl}" alt="${data.countryCode}" style="border-radius: 2px; width: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.3);">
+                            ${data.country}, ${data.city}
+                        </div>
                         <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
                     `;
                     
-                    // Запуск плавной анимации уменьшения полосы на 15 секунд
+                    // Запуск плавной анимации уменьшения полосы на 10 секунд
                     setTimeout(() => {
                         const progress = document.getElementById('progress');
                         if(progress) {
-                            progress.style.transition = 'transform 15s linear';
+                            progress.style.transition = 'transform 10s linear';
                             progress.style.transform = 'scaleX(0)';
                         }
                     }, 50);
 
-                    // Закрытие окна через 15 секунд
+                    // Закрытие окна через 10 секунд
                     setTimeout(() => {
                         window.close();
-                    }, 15000);
+                    }, 10000);
                 } else {
                     document.getElementById('card').innerHTML = `
                         <div class="title">Ошибка</div>
